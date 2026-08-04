@@ -1,0 +1,29 @@
+---
+import ClientLogoStrip from "@/components/ClientLogoStrip.astro";
+import Logo from "@/components/Logo.astro";
+---
+
+<footer class="bg-ink text-paper">
+  <div class="mx-auto max-w-6xl px-6 py-12">
+    <ClientLogoStrip variant="dark" />
+
+    <div class="mt-10 flex flex-col gap-6 border-t border-paper/10 pt-8 text-sm md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <Logo size={28} showWordmark={false} class="transition-transform duration-300 hover:scale-110" />
+        <p class="text-paper/70">&copy; {new Date().getFullYear()} zoya SPEAKS. All rights reserved.</p>
+      </div>
+
+      <div class="flex gap-5">
+        <a href="/about" class="transition-colors duration-200 hover:text-red">About</a>
+        <a href="/be-heard" class="transition-colors duration-200 hover:text-red">BE HEARD</a>
+        <a href="/buwa" class="transition-colors duration-200 hover:text-red">BUWA</a>
+        <a href="/privacy" class="transition-colors duration-200 hover:text-red">Privacy</a>
+      </div>
+
+      <div class="flex gap-4">
+        <a href="#" aria-label="LinkedIn" class="transition-colors duration-200 hover:text-red">LinkedIn</a>
+        <a href="#" aria-label="Instagram" class="transition-colors duration-200 hover:text-red">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>

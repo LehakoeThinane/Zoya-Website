@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  as?: "input" | "textarea";
+}
+
+const { label, name, type = "text", required = true, as = "input" } = Astro.props;
+const fieldClass =
+  "w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-red focus:ring-1 focus:ring-red";
+---
+
+<label class="block">
+  <span class="mb-1.5 block text-sm font-medium">{label}</span>
+  {
+    as === "textarea" ? (
+      <textarea name={name} required={required} rows={4} class={fieldClass} />
+    ) : (
+      <input type={type} name={name} required={required} class={fieldClass} />
+    )
+  }
+</label>

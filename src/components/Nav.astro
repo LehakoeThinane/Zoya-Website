@@ -1,0 +1,88 @@
+---
+import Logo from "@/components/Logo.astro";
+
+const doors = [
+  { label: "1-on-1 Coaching", href: "/book-1-on-1" },
+  { label: "Self-Paced Course", href: "/enrol" },
+  { label: "Corporate", href: "/corporate-enquiry" },
+];
+---
+
+<header
+  id="site-nav"
+  class="sticky top-0 z-50 border-b border-white/10 bg-ink/80 text-paper backdrop-blur-xl transition-shadow duration-300"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+    <a href="/" class="group flex items-center gap-3">
+      <span class="inline-block transition-transform duration-300 ease-out group-hover:scale-110">
+        <Logo size={40} showWordmark={false} />
+      </span>
+      <span class="hidden font-display text-base font-semibold leading-tight sm:block">
+        zoya<span class="block text-[0.65rem] font-bold tracking-[0.2em] text-paper/70">SPEAKS</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex">
+      <a href="/about" class="text-sm text-paper/80 transition-colors hover:text-red">About</a>
+      <a href="/be-heard" class="text-sm text-paper/80 transition-colors hover:text-red">BE HEARD</a>
+      <a href="/buwa" class="text-sm text-paper/80 transition-colors hover:text-red">BUWA</a>
+      <div class="h-4 w-px bg-white/15"></div>
+      {
+        doors.map((door) => (
+          <a
+            href={door.href}
+            class="rounded-full border border-paper px-4 py-2 text-sm font-medium text-paper transition-all duration-200 hover:scale-[1.03] hover:border-red hover:text-red active:scale-[0.97]"
+          >
+            {door.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      id="nav-toggle"
+      class="md:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+    >
+      <span class="block h-0.5 w-6 bg-paper transition-transform duration-200"></span>
+      <span class="mt-1.5 block h-0.5 w-6 bg-paper transition-opacity duration-200"></span>
+      <span class="mt-1.5 block h-0.5 w-6 bg-paper transition-transform duration-200"></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out md:hidden">
+    <nav class="flex flex-col gap-1 overflow-hidden border-t border-white/10 px-6 py-4">
+      <a href="/about" class="py-2 text-sm text-paper/80">About</a>
+      <a href="/be-heard" class="py-2 text-sm text-paper/80">BE HEARD</a>
+      <a href="/buwa" class="py-2 text-sm text-paper/80">BUWA</a>
+      {
+        doors.map((door) => (
+          <a href={door.href} class="py-2 text-sm font-medium text-red">
+            {door.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-nav");
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-mobile");
+
+  const onScroll = () => {
+    header?.classList.toggle("shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]", window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.contains("grid-rows-[1fr]");
+    menu?.classList.remove(isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]");
+    menu?.classList.add(isOpen ? "grid-rows-[0fr]" : "grid-rows-[1fr]");
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+</script>

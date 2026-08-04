@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+// PayFast's `return_url` lands here after checkout. This page is purely
+// informational: actual provisioning happens server-side in
+// /api/webhook/payfast, which is the only path allowed to grant access.
+---
+
+<BaseLayout title="Enrolment received" description="Your BE HEARD enrolment is being processed.">
+  <section class="mx-auto max-w-lg px-6 py-24 text-center">
+    <div class="reveal mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ink text-2xl text-paper glow-gold">
+      &check;
+    </div>
+    <h1 class="reveal mt-6 font-display text-3xl font-semibold" style="--reveal-delay: 100ms">Payment received</h1>
+    <p class="reveal mt-4 text-ink/70" style="--reveal-delay: 180ms">
+      We're setting up your portal access now. Check your inbox in the next few minutes for your
+      branded invite. If it doesn't arrive within 15 minutes, reach out and we'll sort it out.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  title: string;
+  company: string;
+  class?: string;
+}
+
+const { quote, name, title, company, class: className = "" } = Astro.props;
+---
+
+<figure
+  class={`glass flex h-full flex-col justify-between rounded-2xl p-6 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out hover:-translate-y-1 ${className}`}
+>
+  <blockquote class="text-balance text-sm leading-relaxed">&ldquo;{quote}&rdquo;</blockquote>
+  <figcaption class="mt-6">
+    <p class="text-sm font-semibold">{name}</p>
+    <p class="text-xs text-ink/60">{title}, {company}</p>
+  </figcaption>
+</figure>

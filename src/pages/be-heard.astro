@@ -1,0 +1,57 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProgrammeHub from "@/components/ProgrammeHub.astro";
+
+const pillars = [
+  { label: "Connect", glyph: "01", accent: "red" as const },
+  { label: "Construct", glyph: "02", accent: "gold" as const },
+  { label: "Deliver", glyph: "03", accent: "green" as const },
+  { label: "Master", glyph: "04", accent: "blue" as const },
+];
+
+const doors = [
+  {
+    glyph: "1:1",
+    title: "1-on-1 Coaching",
+    format: "10 sessions · online / face-to-face",
+    features: ["A session calendar with a live progress tracker", "Notes and homework per session", "Invoice status in one place"],
+    ctaLabel: "Book a consultation",
+    ctaHref: "/book-1-on-1",
+    accent: "red" as const,
+  },
+  {
+    glyph: "◯",
+    title: "Self-Paced Course",
+    format: "Independent · lifetime access",
+    features: ["Four unlocking modules", "Her own methodology as product architecture", "Completion certificate"],
+    ctaLabel: "Enrol now",
+    ctaHref: "/enrol",
+    accent: "gold" as const,
+  },
+  {
+    glyph: "⚙",
+    title: "Corporate / Group",
+    format: "Customized · online / face-to-face",
+    features: ["Cohort view for HR/L&D", "Attendance and aggregate progress", "The reporting that closes corporate deals"],
+    ctaLabel: "Enquire for your team",
+    ctaHref: "/corporate-enquiry",
+    accent: "green" as const,
+  },
+];
+---
+
+<BaseLayout title="BE HEARD" description="The full BE HEARD programme: four pillars, three formats.">
+  <ProgrammeHub
+    eyebrow="The programme"
+    heading="BE HEARD"
+    intro="A coaching methodology built on twenty years in corporate leadership: connect, construct, deliver, master."
+    pillars={pillars}
+    doors={doors}
+    testimonial={{
+      quote: "This wasn't presentation training. It was a fundamental shift in how I lead.",
+      name: "Placeholder Name",
+      title: "Executive",
+      company: "Client Company",
+    }}
+  />
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+// Circular crop + multicolour beaded border, the signature device from
+// the zoya SPEAKS medallion, wrapping every photo site-wide (hero,
+// headshots, testimonial avatars), the same way it wraps the logo.
+// Prototyped at both `hero` and `nav` size. The SVG bead layer scales
+// with the container instead of being redrawn per size.
+interface Props {
+  src: string;
+  alt: string;
+  size?: "nav" | "avatar" | "hero";
+  class?: string;
+}
+
+const { src, alt, size = "avatar", class: className = "" } = Astro.props;
+
+const sizes = {
+  nav: "h-10 w-10",
+  avatar: "h-16 w-16",
+  hero: "h-64 w-64 md:h-80 md:w-80",
+};
+
+const beadColors = ["#E4362B", "#F4B428", "#3E8E4F", "#2E6FA3", "#FFFFFF"];
+const beadCount = 28;
+const ringRadius = 47;
+
+const beads = Array.from({ length: beadCount }, (_, i) => {
+  const angle = (i / beadCount) * Math.PI * 2;
+  return {
+    cx: 50 + ringRadius * Math.cos(angle),
+    cy: 50 + ringRadius * Math.sin(angle),
+    color: beadColors[i % beadColors.length],
+  };
+});
+---
+
+<span class={`relative inline-block rounded-full bg-ink p-[10%] ${sizes[size]} ${className}`}>
+  <svg viewBox="0 0 100 100" class="pointer-events-none absolute inset-0 h-full w-full">
+    {beads.map((bead) => <circle cx={bead.cx} cy={bead.cy} r="2.8" fill={bead.color} />)}
+  </svg>
+  <img src={src} alt={alt} class="relative h-full w-full rounded-full object-cover ring-2 ring-paper" />
+</span>

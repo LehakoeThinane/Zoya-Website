@@ -1,0 +1,133 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BeadedRing from "@/components/BeadedRing.astro";
+import ClientLogoStrip from "@/components/ClientLogoStrip.astro";
+import DoorCard from "@/components/DoorCard.astro";
+import GlowOrbs from "@/components/GlowOrbs.astro";
+import PillarBadge from "@/components/PillarBadge.astro";
+import TestimonialCard from "@/components/TestimonialCard.astro";
+
+const doors = [
+  {
+    glyph: "1:1",
+    title: "1-on-1 Coaching",
+    format: "10 sessions · online / face-to-face",
+    features: [
+      "Personal session calendar with a live progress tracker",
+      "Notes and homework attached to every session",
+      "Direct scheduling with Zoya",
+    ],
+    ctaLabel: "Book a consultation",
+    ctaHref: "/book-1-on-1",
+    accent: "red" as const,
+  },
+  {
+    glyph: "◯",
+    title: "Self-Paced Course",
+    format: "Independent · lifetime access",
+    features: [
+      "Four unlocking modules: Connect, Construct, Deliver, Master",
+      "Learn on your own schedule",
+      "Completion certificate",
+    ],
+    ctaLabel: "Enrol now",
+    ctaHref: "/enrol",
+    accent: "gold" as const,
+  },
+  {
+    glyph: "⚙",
+    title: "Corporate / Group",
+    format: "Customized · online / face-to-face",
+    features: [
+      "Built around your team's actual context",
+      "Cohort attendance and progress reporting",
+      "Dedicated account setup",
+    ],
+    ctaLabel: "Enquire for your team",
+    ctaHref: "/corporate-enquiry",
+    accent: "green" as const,
+  },
+];
+
+const pillars = [
+  { label: "Connect", glyph: "01", accent: "red" as const },
+  { label: "Construct", glyph: "02", accent: "gold" as const },
+  { label: "Deliver", glyph: "03", accent: "green" as const },
+  { label: "Master", glyph: "04", accent: "blue" as const },
+];
+---
+
+<BaseLayout
+  title="Home"
+  description="BE HEARD: coaching that teaches you to own your voice, in the format that fits how you work."
+>
+  <section class="relative overflow-hidden">
+    <GlowOrbs />
+    <div class="relative mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-20 text-center md:py-28">
+      <BeadedRing src="/images/zoya-hero.jpg" alt="Zoya" size="hero" class="reveal" />
+      <h1 class="reveal max-w-2xl text-balance font-display text-4xl font-semibold md:text-5xl" style="--reveal-delay: 120ms">
+        Own your voice. Lead the room.
+      </h1>
+      <p class="reveal max-w-xl text-balance text-ink/70" style="--reveal-delay: 220ms">
+        BE HEARD is a coaching methodology built on twenty years in corporate leadership,
+        delivered 1-on-1, self-paced, or for your whole team.
+      </p>
+      <div class="reveal flex flex-wrap justify-center gap-3" style="--reveal-delay: 320ms">
+        <a
+          href="/book-1-on-1"
+          class="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-all duration-200 hover:scale-[1.03] hover:bg-red active:scale-[0.97]"
+        >
+          Book a consultation
+        </a>
+        <a
+          href="/be-heard"
+          class="rounded-full border border-ink px-6 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.03] hover:border-red hover:text-red active:scale-[0.97]"
+        >
+          Explore BE HEARD
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-ink/10 bg-white py-10">
+    <div class="mx-auto max-w-6xl px-6">
+      <p class="mb-6 text-center text-xs uppercase tracking-widest text-ink/40">Trusted by teams at</p>
+      <ClientLogoStrip />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="reveal text-center font-display text-3xl font-semibold">Three ways in</h2>
+    <p class="reveal mx-auto mt-3 max-w-lg text-center text-ink/70" style="--reveal-delay: 80ms">
+      Every engagement starts with the same methodology. The format depends on what you need.
+    </p>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {doors.map((door, i) => <DoorCard {...door} class="reveal" style={`--reveal-delay: ${i * 120}ms`} />)}
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-ink py-20 text-paper">
+    <GlowOrbs />
+    <div class="relative mx-auto max-w-6xl px-6">
+      <h2 class="reveal text-center font-display text-3xl font-semibold">The methodology</h2>
+      <div class="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
+        {pillars.map((pillar, i) => (
+          <div class="reveal text-paper" style={`--reveal-delay: ${i * 100}ms`}>
+            <PillarBadge {...pillar} onDark />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <div class="reveal mx-auto max-w-2xl">
+      <TestimonialCard
+        quote="Zoya didn't just coach me on presenting. She changed how I show up in every room."
+        name="Placeholder Name"
+        title="Head of People"
+        company="Client Company"
+      />
+    </div>
+  </section>
+</BaseLayout>

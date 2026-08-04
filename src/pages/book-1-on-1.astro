@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FormIsland from "@/components/FormIsland.astro";
+import Field from "@/components/Field.astro";
+import GlowOrbs from "@/components/GlowOrbs.astro";
+---
+
+<BaseLayout title="Book 1-on-1 Coaching" description="Request a scoping call before starting the 10-session 1-on-1 programme.">
+  <section class="relative overflow-hidden py-20">
+    <GlowOrbs />
+    <div class="relative mx-auto max-w-xl px-6">
+      <p class="reveal text-xs uppercase tracking-widest text-red">1-on-1 Coaching</p>
+      <h1 class="reveal mt-3 font-display text-3xl font-semibold md:text-4xl" style="--reveal-delay: 80ms">
+        Book a consultation
+      </h1>
+      <p class="reveal mt-4 text-ink/70" style="--reveal-delay: 160ms">
+        This isn't a checkout, it's a scoping call. Tell us a bit about what you're working on, and
+        Zoya's team will reach out to schedule a conversation before any 10-session commitment.
+      </p>
+
+      <div class="reveal glass glow-red mt-10 rounded-2xl p-8" style="--reveal-delay: 240ms">
+        <FormIsland endpoint="/api/lead/consultation" submitLabel="Request a consultation">
+          <Field label="Full name" name="name" />
+          <Field label="Email" name="email" type="email" />
+          <Field label="Phone" name="phone" type="tel" required={false} />
+          <Field label="What are you looking to work on?" name="message" as="textarea" />
+
+          <Fragment slot="success">
+            <h2 class="font-display text-xl font-semibold">Request received</h2>
+            <p class="mt-2 text-sm text-ink/70">
+              Thanks. Someone from the team will be in touch shortly to schedule your scoping call.
+            </p>
+          </Fragment>
+        </FormIsland>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

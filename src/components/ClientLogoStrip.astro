@@ -1,0 +1,24 @@
+---
+// ~20 client logos, per the proposal. Placeholder names until logo assets
+// land: swap the `logos` array for real image sources.
+interface Props {
+  variant?: "light" | "dark";
+}
+
+const { variant = "light" } = Astro.props;
+
+const logos = [
+  "Standard Bank",
+  "Sasol",
+  "Nedbank",
+  "Discovery",
+  "Vodacom",
+  "Absa",
+];
+
+const textClass = variant === "dark" ? "text-paper/50" : "text-ink/40";
+---
+
+<div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+  {logos.map((name) => <span class={`text-sm font-medium tracking-wide ${textClass}`}>{name}</span>)}
+</div>

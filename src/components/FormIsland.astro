@@ -1,0 +1,119 @@
+---
+// Shared shell for every form on the site (Book 1-on-1, Enrol, Corporate
+// enquiry). Owns field styling + submit/loading/error/success states;
+// each page supplies its own fields via the default slot and its own
+// success copy via the `success` slot.
+//
+// Posts JSON to `endpoint` on submit. Expects the endpoint to return
+// either `{ checkoutUrl }` (redirect flow, e.g. enrol) or a 2xx with no
+// body (stay-on-page success flow, e.g. lead forms).
+interface Props {
+  endpoint: string;
+  submitLabel: string;
+  redirectOnSuccess?: boolean;
+}
+
+const { endpoint, submitLabel, redirectOnSuccess = false } = Astro.props;
+---
+
+<form
+  class="form-island space-y-5"
+  data-endpoint={endpoint}
+  data-redirect={redirectOnSuccess ? "true" : "false"}
+  novalidate
+>
+  <div class="form-island-fields space-y-5">
+    <slot />
+
+    <!-- Cloudflare Turnstile mounts here; see /docs or the site key in .env -->
+    <div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY_PLACEHOLDER"></div>
+
+    <p class="form-island-error hidden text-sm text-red-600" role="alert"></p>
+
+    <button
+      type="submit"
+      class="form-island-submit inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-red disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      <span class="form-island-submit-label">{submitLabel}</span>
+    </button>
+  </div>
+
+  <div class="form-island-success hidden">
+    <slot name="success">
+      <p class="text-sm text-ink/70">Thanks. We'll be in touch shortly.</p>
+    </slot>
+  </div>
+</form>
+
+<script>
+  class FormIslandController {
+    private form: HTMLFormElement;
+    private fields: HTMLElement;
+    private success: HTMLElement;
+    private errorEl: HTMLElement;
+    private submitBtn: HTMLButtonElement;
+    private submitLabelEl: HTMLElement;
+    private endpoint: string;
+    private redirect: boolean;
+
+    constructor(form: HTMLFormElement) {
+      this.form = form;
+      this.fields = form.querySelector(".form-island-fields")!;
+      this.success = form.querySelector(".form-island-success")!;
+      this.errorEl = form.querySelector(".form-island-error")!;
+      this.submitBtn = form.querySelector(".form-island-submit")!;
+      this.submitLabelEl = form.querySelector(".form-island-submit-label")!;
+      this.endpoint = form.dataset.endpoint ?? "";
+      this.redirect = form.dataset.redirect === "true";
+
+      this.form.addEventListener("submit", (event) => this.handleSubmit(event));
+    }
+
+    private setLoading(isLoading: boolean) {
+      this.submitBtn.disabled = isLoading;
+      this.submitLabelEl.textContent = isLoading ? "Sending…" : this.submitLabelEl.dataset.label ?? "Submit";
+    }
+
+    private showError(message: string) {
+      this.errorEl.textContent = message;
+      this.errorEl.classList.remove("hidden");
+    }
+
+    private async handleSubmit(event: SubmitEvent) {
+      event.preventDefault();
+      this.errorEl.classList.add("hidden");
+      this.setLoading(true);
+
+      const payload = Object.fromEntries(new FormData(this.form).entries());
+
+      try {
+        const response = await fetch(this.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          const body = await response.json().catch(() => null);
+          throw new Error(body?.error?.message ?? "Something went wrong. Please try again.");
+        }
+
+        const body = await response.json().catch(() => null);
+
+        if (this.redirect && body?.checkoutUrl) {
+          window.location.href = body.checkoutUrl;
+          return;
+        }
+
+        this.fields.classList.add("hidden");
+        this.success.classList.remove("hidden");
+      } catch (err) {
+        this.showError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      } finally {
+        this.setLoading(false);
+      }
+    }
+  }
+
+  document.querySelectorAll<HTMLFormElement>(".form-island").forEach((form) => new FormIslandController(form));
+</script>

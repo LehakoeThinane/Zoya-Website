@@ -1,0 +1,79 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BeadedRing from "@/components/BeadedRing.astro";
+import GlowOrbs from "@/components/GlowOrbs.astro";
+
+const accents = ["red", "gold", "green", "blue"] as const;
+const glowClasses: Record<(typeof accents)[number], string> = {
+  red: "glow-red",
+  gold: "glow-gold",
+  green: "glow-green",
+  blue: "glow-blue",
+};
+
+const values = [
+  { name: "People", description: "The work is always about the person in front of us, not the framework." },
+  { name: "Growth", description: "Every engagement is measured by what changes after it, not during it." },
+  { name: "Process", description: "Connect, Construct, Deliver, Master: a repeatable discipline, not a talk." },
+  { name: "Leadershift", description: "Leadership is a shift you make, not a title you're given." },
+];
+
+const team = [
+  { name: "Zoya", role: "Founder & Lead Coach" },
+  { name: "Mutali", role: "Programme Lead" },
+  { name: "Brian", role: "Corporate Partnerships" },
+  { name: "Lindiwe", role: "Client Success" },
+];
+---
+
+<BaseLayout title="About" description="Zoya's story: from corporate exit to founding BE HEARD.">
+  <section class="relative overflow-hidden">
+    <GlowOrbs />
+    <div class="relative mx-auto max-w-4xl px-6 py-20 text-center">
+      <BeadedRing src="/images/zoya-about.jpg" alt="Zoya" size="hero" class="reveal mx-auto" />
+      <h1 class="reveal mt-8 font-display text-4xl font-semibold" style="--reveal-delay: 120ms">Zoya's story</h1>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl space-y-6 px-6 pb-20 text-ink/80">
+    <p class="reveal">
+      In 2014, Zoya walked out of a corporate leadership role she'd spent over a decade building,
+      not because she failed at it, but because she'd learned something inside it that mattered more
+      than the title.
+    </p>
+    <p class="reveal" style="--reveal-delay: 100ms">
+      A year later, in 2015, that lesson became BE HEARD, and the coaching practice that would go on
+      to work with leaders across some of South Africa's largest organisations.
+    </p>
+  </section>
+
+  <section class="border-y border-ink/10 bg-white py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <h2 class="reveal text-center font-display text-3xl font-semibold">What we work from</h2>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {values.map((value, i) => (
+          <div
+            class={`reveal glass ${glowClasses[accents[i % accents.length]]} rounded-2xl p-6 transition-transform duration-300 ease-out hover:-translate-y-1`}
+            style={`--reveal-delay: ${i * 100}ms`}
+          >
+            <h3 class="font-display text-lg font-semibold">{value.name}</h3>
+            <p class="mt-2 text-sm text-ink/70">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <h2 class="reveal text-center font-display text-3xl font-semibold">The team</h2>
+    <div class="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-4">
+      {team.map((member, i) => (
+        <div class="reveal text-center" style={`--reveal-delay: ${i * 100}ms`}>
+          <BeadedRing src="/images/placeholder-avatar.jpg" alt={member.name} class="mx-auto" />
+          <p class="mt-3 text-sm font-semibold">{member.name}</p>
+          <p class="text-xs text-ink/60">{member.role}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

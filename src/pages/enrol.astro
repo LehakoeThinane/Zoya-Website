@@ -1,0 +1,39 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FormIsland from "@/components/FormIsland.astro";
+import Field from "@/components/Field.astro";
+import GlowOrbs from "@/components/GlowOrbs.astro";
+---
+
+<BaseLayout title="Enrol: Self-Paced Course" description="Enrol in the BE HEARD self-paced course. Instant checkout, lifetime access.">
+  <section class="relative overflow-hidden py-20">
+    <GlowOrbs />
+    <div class="relative mx-auto max-w-xl px-6">
+      <p class="reveal text-xs uppercase tracking-widest text-gold">Self-Paced Course</p>
+      <h1 class="reveal mt-3 font-display text-3xl font-semibold md:text-4xl" style="--reveal-delay: 80ms">
+        Enrol in BE HEARD
+      </h1>
+
+      <div class="reveal glass glow-gold mt-6 rounded-2xl p-6" style="--reveal-delay: 160ms">
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm font-medium">BE HEARD: Self-Paced</span>
+          <span class="font-display text-2xl font-semibold">R 4,999</span>
+        </div>
+        <p class="mt-2 text-sm text-ink/60">Four unlocking modules · lifetime access · completion certificate</p>
+      </div>
+
+      <p class="reveal mt-6 text-sm text-ink/70" style="--reveal-delay: 220ms">
+        Checkout is handled by PayFast. Once payment clears, your portal access is created automatically
+        and your invite lands in your inbox.
+      </p>
+
+      <div class="reveal glass glow-gold mt-8 rounded-2xl p-8" style="--reveal-delay: 280ms">
+        <FormIsland endpoint="/api/enrol/self-paced" submitLabel="Continue to payment" redirectOnSuccess>
+          <Field label="Full name" name="name" />
+          <Field label="Email" name="email" type="email" />
+          <input type="hidden" name="courseId" value="be-heard-self-paced" />
+        </FormIsland>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

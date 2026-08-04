@@ -1,0 +1,54 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProgrammeHub from "@/components/ProgrammeHub.astro";
+
+// Placeholder content: reuses the BE HEARD structure until Zoya's BUWA
+// content lands. Update pillars/doors/copy in place; don't restructure.
+const pillars = [
+  { label: "Connect", glyph: "01", accent: "red" as const },
+  { label: "Construct", glyph: "02", accent: "gold" as const },
+  { label: "Deliver", glyph: "03", accent: "green" as const },
+  { label: "Master", glyph: "04", accent: "blue" as const },
+];
+
+const doors = [
+  {
+    glyph: "1:1",
+    title: "1-on-1 Coaching",
+    format: "Sessions · online / face-to-face",
+    features: ["Placeholder, mirrors BE HEARD structure", "Details pending BUWA content", "Same bridge mechanism underneath"],
+    ctaLabel: "Book a consultation",
+    ctaHref: "/book-1-on-1",
+    accent: "red" as const,
+  },
+  {
+    glyph: "◯",
+    title: "Self-Paced Course",
+    format: "Independent · lifetime access",
+    features: ["Placeholder, mirrors BE HEARD structure", "Details pending BUWA content"],
+    ctaLabel: "Enrol now",
+    ctaHref: "/enrol",
+    accent: "gold" as const,
+  },
+  {
+    glyph: "⚙",
+    title: "Corporate / Group",
+    format: "Customized · online / face-to-face",
+    features: ["Placeholder, mirrors BE HEARD structure", "Details pending BUWA content"],
+    ctaLabel: "Enquire for your team",
+    ctaHref: "/corporate-enquiry",
+    accent: "green" as const,
+  },
+];
+---
+
+<BaseLayout title="BUWA" description="BUWA: details in development.">
+  <ProgrammeHub
+    eyebrow="Coming soon"
+    heading="BUWA"
+    intro="Its own programme, once distinct enough to stand alone, running on the same system underneath."
+    pillars={pillars}
+    doors={doors}
+    placeholder
+  />
+</BaseLayout>
