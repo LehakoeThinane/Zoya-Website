@@ -1,11 +1,16 @@
 ---
 // ~20 client logos, per the proposal. Placeholder names until logo assets
 // land: swap the `logos` array for real image sources.
+//
+// Scrolls continuously like a conveyor belt: the track renders the list
+// twice back to back and animates -50%, so the seam between loops never
+// shows. Pauses on hover/focus so a name can actually be read.
 interface Props {
   variant?: "light" | "dark";
+  speed?: number; // seconds for one full loop
 }
 
-const { variant = "light" } = Astro.props;
+const { variant = "light", speed = 24 } = Astro.props;
 
 const logos = [
   "Standard Bank",
@@ -16,9 +21,21 @@ const logos = [
   "Absa",
 ];
 
+const track = [...logos, ...logos];
 const textClass = variant === "dark" ? "text-paper/50" : "text-ink/40";
 ---
 
-<div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-  {logos.map((name) => <span class={`text-sm font-medium tracking-wide ${textClass}`}>{name}</span>)}
+<div class="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+  <div class="animate-marquee flex w-max items-center gap-x-4" style={`--marquee-duration: ${speed}s`}>
+    {
+      track.map((name, i) => (
+        <span
+          class={`inline-block w-36 shrink-0 text-center text-sm font-medium tracking-wide ${textClass}`}
+          aria-hidden={i >= logos.length}
+        >
+          {name}
+        </span>
+      ))
+    }
+  </div>
 </div>

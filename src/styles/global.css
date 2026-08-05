@@ -161,6 +161,28 @@
   animation: float-slow 13s ease-in-out infinite;
 }
 
+/*
+ * Marquee: continuous conveyor-belt scroll for the client logo strip.
+ * The track renders its content twice back to back; translating exactly
+ * -50% moves one full copy width, so the loop point is invisible.
+ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 24s) linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -173,7 +195,8 @@
   }
 
   .animate-float,
-  .animate-float-slow {
+  .animate-float-slow,
+  .animate-marquee {
     animation: none;
   }
 

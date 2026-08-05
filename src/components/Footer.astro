@@ -1,15 +1,19 @@
 ---
 import ClientLogoStrip from "@/components/ClientLogoStrip.astro";
-import Logo from "@/components/Logo.astro";
 ---
 
 <footer class="bg-ink text-paper">
   <div class="mx-auto max-w-6xl px-6 py-12">
+    <p class="mb-6 text-center text-xs uppercase tracking-widest text-paper/40">Trusted by teams at</p>
     <ClientLogoStrip variant="dark" />
 
     <div class="mt-10 flex flex-col gap-6 border-t border-paper/10 pt-8 text-sm md:flex-row md:items-center md:justify-between">
       <div class="flex items-center gap-3">
-        <Logo size={28} showWordmark={false} class="transition-transform duration-300 hover:scale-110" />
+        <img
+          src="/images/zoya-logo.jpg"
+          alt="zoya SPEAKS"
+          class="h-7 w-7 rounded-full transition-transform duration-300 hover:scale-110"
+        />
         <p class="text-paper/70">&copy; {new Date().getFullYear()} zoya SPEAKS. All rights reserved.</p>
       </div>
 
